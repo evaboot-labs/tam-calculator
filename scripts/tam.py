@@ -110,7 +110,8 @@ def calc(m):
         tam, sam, tam_n, sam_n = tam + t * b["acv"], sam + s * b["acv"], tam_n + t, sam_n + s
         rows.append((b["label"], c["tam"][b["id"]], c["sam"][b["id"]], b["acv"], t * b["acv"], s * b["acv"]))
     blended = sam / sam_n if sam_n else 0
-    som_n = num(c["som_accounts"]) if c.get("som_accounts") else sam_n
+    # 0 is a real count: nobody in the SAM passes the SOM filter. Only a missing count falls back to the SAM.
+    som_n = sam_n if c.get("som_accounts") in (None, "") else num(c["som_accounts"])
     share = m.get("som_share", 0.05)
     som = som_n * blended * share
     out = [f"# {m['name']} ({m.get('date', '')})", "",

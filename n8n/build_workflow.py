@@ -86,7 +86,8 @@ for (const key of ['tam_regions', 'sam_regions']) {
   if (new Set(r).size !== r.length) warnings.push(`${key}: a region appears twice.`);
 }
 const blended = samN ? sam / samN : 0;
-const somN = c.som_accounts ? num(c.som_accounts) : samN;
+// 0 is a real count: nobody in the SAM passes the SOM filter. Only a missing count falls back to the SAM.
+const somN = (c.som_accounts ?? '') === '' ? samN : num(c.som_accounts);
 if (somN > samN) warnings.push('SOM accounts are above SAM accounts: the SOM search must add filters to the SAM search.');
 const share = m.som_share ?? 0.05, som = somN * blended * share;
 const table = ['| Band | TAM accounts | SAM accounts | ACV | TAM | SAM |', '|---|---|---|---|---|---|',
